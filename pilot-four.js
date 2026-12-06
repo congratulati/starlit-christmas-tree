@@ -1,0 +1,4 @@
+const video=document.getElementById('film'),feedback=document.getElementById('feedback'),sharefield=document.getElementById('sharefield');
+document.getElementById('play').addEventListener('click',async()=>{video.muted=false;try{video.currentTime=0;await video.play();feedback.textContent=''}catch{feedback.textContent='请点视频内的播放按钮。'}});
+document.getElementById('share').addEventListener('click',async()=>{const url=sharefield.value;try{if(navigator.share){await navigator.share({title:document.title,url});return}await navigator.clipboard.writeText(url);feedback.textContent='链接已复制。'}catch(e){if(e.name==='AbortError')return;sharefield.hidden=false;sharefield.focus();sharefield.select();feedback.textContent='可长按下方链接复制，或用微信右上角菜单分享。'}});
+video.addEventListener('error',()=>{feedback.textContent='播放器暂时无法加载，请试试「保存 MP4」。'});
